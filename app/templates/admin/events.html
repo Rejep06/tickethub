@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Events</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 32px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        nav a { margin-right: 16px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/admin">Dashboard</a>
+        <a href="/admin/events">Events</a>
+        <a href="/admin/orders">Orders</a>
+    </nav>
+    <h1>Мероприятия</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>Название</th>
+            <th>Тип</th>
+            <th>Статус</th>
+            <th>Дата</th>
+            <th>Категории</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for event in events %}
+            <tr>
+                <td>{{ event.title }}</td>
+                <td>{{ event.event_type.value }}</td>
+                <td>{{ event.status.value }}</td>
+                <td>{{ event.starts_at }}</td>
+                <td>{{ event.categories | length }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

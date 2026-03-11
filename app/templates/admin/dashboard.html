@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 32px; }
+        .cards { display: flex; gap: 16px; margin: 24px 0; }
+        .card { border: 1px solid #ddd; padding: 16px; min-width: 180px; }
+        nav a { margin-right: 16px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/admin">Dashboard</a>
+        <a href="/admin/events">Events</a>
+        <a href="/admin/orders">Orders</a>
+    </nav>
+    <h1>Здравствуйте, {{ user.full_name }}</h1>
+    <div>Роль: {{ user.role.value }}</div>
+    <div>Время сервера: {{ server_time }}</div>
+
+    <div class="cards">
+        <div class="card">
+            <div>Продано билетов</div>
+            <strong>{{ summary.sold_tickets }}</strong>
+        </div>
+        <div class="card">
+            <div>Выручка</div>
+            <strong>{{ summary.revenue }} RUB</strong>
+        </div>
+        <div class="card">
+            <div>Остаток билетов</div>
+            <strong>{{ summary.remaining_tickets }}</strong>
+        </div>
+        <div class="card">
+            <div>Всего заказов</div>
+            <strong>{{ summary.total_orders }}</strong>
+        </div>
+    </div>
+
+    <p>Полная операционная работа выполняется через Admin API.</p>
+</body>
+</html>

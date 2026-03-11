@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Admin Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        form { max-width: 320px; display: grid; gap: 12px; }
+        input, button { padding: 10px; font-size: 14px; }
+        .error { color: #b00020; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <h1>Вход в админ-панель</h1>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post" action="/admin/login">
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="password" name="password" placeholder="Пароль" required />
+        <button type="submit">Войти</button>
+    </form>
+</body>
+</html>

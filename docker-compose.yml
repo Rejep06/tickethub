@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ticketing
+      POSTGRES_USER: ticketing
+      POSTGRES_PASSWORD: ticketing
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    env_file:
+      - .env
+    command: sh -c "python scripts/wait_for_postgres.py && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    volumes:
+      - storage_data:/data/storage
+
+  bot:
+    build: .
+    env_file:
+      - .env
+    command: sh -c "python scripts/wait_for_postgres.py && python -m app.bot.main"
+    depends_on:
+      - postgres
+      - api
+    volumes:
+      - storage_data:/data/storage
+
+  worker:
+    build: .
+    env_file:
+      - .env
+    command: sh -c "python scripts/wait_for_postgres.py && python -m app.worker.main"
+    depends_on:
+      - postgres
+      - api
+    volumes:
+      - storage_data:/data/storage
+
+volumes:
+  postgres_data:
+  storage_data:
