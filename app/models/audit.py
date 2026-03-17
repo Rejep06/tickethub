@@ -17,13 +17,23 @@ class AuditLog(Base):
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     request_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     actor_type: Mapped[AuditActorType] = mapped_column(
-        Enum(AuditActorType, name="audit_actor_type"), nullable=False, index=True
+        Enum(
+            AuditActorType,
+            name="audit_actor_type",
+            values_callable=lambda enum_cls: [e.value for e in enum_cls],
+        ),
+        nullable=False,
+        index=True,
     )
     actor_staff_user_id: Mapped[uuid.UUID | None] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("staff_users.id", ondelete="SET NULL"), nullable=True
+        UUID(as_uuid=True),
+        ForeignKey("staff_users.id", ondelete="SET NULL"),
+        nullable=True,
     )
     actor_customer_id: Mapped[uuid.UUID | None] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("customers.id", ondelete="SET NULL"), nullable=True
+        UUID(as_uuid=True),
+        ForeignKey("customers.id", ondelete="SET NULL"),
+        nullable=True,
     )
     action: Mapped[str] = mapped_column(String(120), nullable=False, index=True)
     entity_type: Mapped[str] = mapped_column(String(120), nullable=False, index=True)
@@ -33,4 +43,6 @@ class AuditLog(Base):
     metadata_json: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     ip_address: Mapped[str | None] = mapped_column(String(64), nullable=True)
     user_agent: Mapped[str | None] = mapped_column(Text, nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )

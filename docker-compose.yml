@@ -21,6 +21,12 @@ services:
       - postgres
     volumes:
       - storage_data:/data/storage
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
 
   bot:
     build: .
@@ -28,8 +34,10 @@ services:
       - .env
     command: sh -c "python scripts/wait_for_postgres.py && python -m app.bot.main"
     depends_on:
-      - postgres
-      - api
+      postgres:
+        condition: service_started
+      api:
+        condition: service_healthy
     volumes:
       - storage_data:/data/storage
 
@@ -39,8 +47,10 @@ services:
       - .env
     command: sh -c "python scripts/wait_for_postgres.py && python -m app.worker.main"
     depends_on:
-      - postgres
-      - api
+      postgres:
+        condition: service_started
+      api:
+        condition: service_healthy
     volumes:
       - storage_data:/data/storage
 
